@@ -217,3 +217,7 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
 .klap details[open] summary::after{transform:translateY(3px) rotate(225deg)}.klap p{padding:0 40px 20px 0;max-width:40em}
 @media(max-width:860px){.vragen .in{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.klap summary::after{transition:none}}
 .prijs .in.weet{align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}@media(max-width:1000px){.prijs .in.weet{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.prijs .in.weet{grid-template-columns:minmax(0,1fr)}}
+/* om en om: a = het grijs van het rapport, b = de tweede tint */
+:root{--a:#f5f5f4;--b:#fbfaf7}
+#cijfers,#dashboard,#rapport,#normen,#prijs,#vragen{background:var(--a)}#waarom,#maand,#werk,#msp,#wie{background:var(--b)}.samen{background:none}
+#cijfers,#waarom,#dashboard,#maand,#rapport,#werk,#normen,#prijs,#wie,#vragen{padding-block:clamp(56px,5.6vw,88px)}#msp{padding-top:clamp(56px,5.6vw,88px)}.samen .in.verkoop{padding-bottom:clamp(56px,5.6vw,88px)}
