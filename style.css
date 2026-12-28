@@ -205,3 +205,8 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
 @media(max-width:1000px){.baan::before,#loper{display:none}.ronde{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 36px;padding:0}.beurt{box-sizing:border-box;width:100%;height:206px;margin:0;padding:28px 0;background:#f6f5f1;border-radius:18px}.ronde h3{margin-top:18px}}
 @media(max-width:600px){.ronde{grid-template-columns:minmax(0,1fr);gap:34px}}
 @media(prefers-reduced-motion:reduce){.nu .beurt *{animation:none!important}.nu .stroom{opacity:0}}
+
+.verkoop{border-top:2px solid var(--hoofd);padding-block:28px clamp(56px,5.46vw,79px)}.samen .in.verkoop{display:block}.samen .verkoop .weet{margin-top:24px}
+.verkoop h4{margin:0;font-size:20px;font-weight:650;letter-spacing:-.014em;line-height:1.25;color:var(--inkt)}.samen .weet p,.wie .weet p{font-size:17px;margin-top:6px}
+.wie{background:#fff;padding-block:0 clamp(64px,5.46vw,83.6px)}.wie .kop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+@media(max-width:860px){.wie .kop{grid-template-columns:minmax(0,1fr)}}
