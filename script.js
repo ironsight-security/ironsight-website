@@ -59,7 +59,7 @@ const O='#9c6420';
 const pin=(x,y,t,u,k='#b3372b')=>{const w=Math.max(t.length*13.3,u.length*9.9)+42;return [`<g class="pin${y===-74?' zweef':''}" data-x="${x}" data-y="${y}" data-w="${w}"><g style="--p:${k}"><circle class="puls" cx="${x}" cy="${y}" r="17"/><circle cx="${x}" cy="${y}" r="17" class="stip" stroke="#fff" stroke-width="4"/><path class="vink" d="M${x-7} ${y}l5 5 9-10"/><g class="roep"><path d="M${x-2.6} ${y-9.5}h5.2l-1 11h-3.2z" fill="#fff"/><circle cx="${x}" cy="${y+6.5}" r="2.6" fill="#fff"/></g></g></g>`,`<g class="label" style="--p:${k}"><rect width="${w}" height="76" rx="10"/><text x="20" y="33">${t}</text><text class="t2" x="20" y="60">${u}</text></g>`]};
 const nu=T('nu oppakken','fix now'),str=T('binnenkort','soon');
 const pins=[[222,162,T('Windows mist patches','Windows lacks patches'),T('21 systemen, ','21 systems, ')+nu],
-[522,40,T('Laptop niet versleuteld','Laptop not encrypted'),T('4 laptops, ','4 laptops, ')+str,O],
+[522,40,T('Laptops missen updates','Laptops lack updates'),T('4 laptops, ','4 laptops, ')+str,O],
 [300,-36,T('Wifi-punt: oude firmware','Wi-Fi: old firmware'),T('5 apparaten, ','5 devices, ')+str,O],
 [250,322,T('Vergeten server','Forgotten server'),T('Windows 2012 in de kast, ','Windows 2012 in the rack, ')+nu],
 [513,342,T('Printer: oude firmware','Printer: old firmware'),T('3 apparaten, ','3 devices, ')+str,O],
@@ -70,8 +70,8 @@ const pins=[[222,162,T('Windows mist patches','Windows lacks patches'),T('21 sys
 [861,400,T('Database open','Database open'),T('zonder wachtwoord, ','no password, ')+nu],
 [769,478,T('Linux mist patches','Linux lacks patches'),'8 servers, '+nu],
 [1258,1,T('Klimaat onbeschermd','Climate exposed'),T('gebouwnetwerk, ','building network, ')+str,O],
-[1407,108,T('Medisch scherm verouderd','Medical screen outdated'),T('geen updates meer, ','no more updates, ')+str,O],
-[1633,84,T('Lift: oude firmware','Lift: old firmware'),T('besturing, ','controller, ')+str,O],
+[1407,108,T('Pc met oude Windows','PC with old Windows'),T('geen updates meer, ','no more updates, ')+str,O],
+[1633,84,T('Intercom: oude firmware','Intercom: old firmware'),T('bij de lift, ','by the lift, ')+str,O],
 [1544,252,T('Camera: zwakke login','Camera: weak login'),T('6 camera’s, ','6 cameras, ')+nu],
 [1376,420,T('Gebouwbeheer open','Building control open'),T('zonder login, ','no login, ')+nu],
 [1587,476,T('Lek in toegangscontrole','Access control flaw'),T('bekend lek, ','known flaw, ')+nu],
@@ -159,6 +159,18 @@ const kijk=new IntersectionObserver(l=>l.forEach(({isIntersecting:z,target:e})=>
 if(e.matches('.punten li'))alle('svg>*',e).forEach((v,i)=>{if(!v.hasAttribute('transform'))v.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:320,delay:120+i*22,easing:'ease-out',fill:'backwards'})});
 setTimeout(()=>{e.classList.remove('wacht','toon');e.style.removeProperty('--v')},1500)}),{rootMargin:'0px 0px -8% 0px'});
 alle('.tel li,main>section:not(.hero) h2,.kop .groot,.punten li,.uit:not([role=tabpanel]),.tabs,.ronde li,.lezers>div,.tafel,.normen li,.normen figure,.straat>div,.samen .in>div,#pand,.weet>div,.vragen dl>div,.gang li,#formulier').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.9)return;const n=[...e.parentNode.children].filter(k=>k.tagName===e.tagName).indexOf(e);e.style.setProperty('--v',(e.matches('li,.lezers>div,.straat>div,.samen .in>div,.weet>div')?n%6*80:0)+'ms');e.classList.add('wacht');kijk.observe(e)})}
+{const m=document.querySelector('.menu');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});addEventListener('click',e=>{if(!m.contains(e.target))m.open=false})}
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('los',scrollY>12),{passive:true});
 /* The language switch keeps the section the visitor is reading */
 document.querySelectorAll('.taal a').forEach(a=>a.addEventListener('click',()=>{const nu=[...document.querySelectorAll('section[id]')].filter(s=>s.getBoundingClientRect().top<innerHeight/2).pop();if(nu&&nu.id!=='top')a.hash=nu.id}));
+
+// the scene gets exactly the height that is left on the screen
+{const r=document.getElementById('raam'),h=document.querySelector('.hero'),k=document.querySelector('header'),zet=()=>document.documentElement.style.setProperty('--rest',Math.ceil(k.offsetHeight+h.offsetHeight-r.offsetHeight)+'px');zet();addEventListener('resize',zet);document.fonts?.ready.then(zet)}
+
+// the monthly round: the visor visits each step along the bottom and returns over the top
+{const b=document.querySelector('.baan'),v=document.getElementById('loper'),L=[...b.querySelectorAll('.ronde>li')],H=236,R=96,x=i=>L[i].offsetLeft+L[i].offsetWidth/2,rust=matchMedia('(prefers-reduced-motion:reduce)').matches,wacht=t=>new Promise(r=>setTimeout(r,t));let zicht=false,bezig=false;
+const pt=(x,y)=>({transform:`translate(${x}px,${y}px)`}),zet=(i)=>{v.style.transform=pt(x(i),H-2).transform},
+rond=()=>{const W=b.offsetWidth,k=[pt(x(3),H-2)],boog=(cx,cy,a,z)=>{for(let q=0;q<=6;q++){const w=a+(z-a)*q/6;k.push(pt(cx+(R-2)*Math.cos(w),cy+(R-2)*Math.sin(w)))}},P=Math.PI;boog(W-R,H-R,P/2,0);boog(W-R,R,0,-P/2);boog(R,R,-P/2,-P);boog(R,H-R,P,P/2);k.push(pt(x(0),H-2));
+let s=0,d=[0],xy=k.map(e=>e.transform.match(/-?[\d.]+/g).map(Number));for(let i=1;i<xy.length;i++)d.push(s+=Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]));return k.map((e,i)=>({...e,offset:d[i]/s}))};
+const loop=async()=>{if(bezig)return;bezig=true;for(let i=0;zicht;i=(i+1)%4){L.forEach((l,j)=>l.classList.toggle('nu',j===i));await wacht(2900);if(!zicht)break;L[i].classList.remove('nu');const n=(i+1)%4;if(v.offsetParent||v.getClientRects().length)await v.animate(n?[pt(x(i),H-2),pt(x(n),H-2)]:rond(),{duration:n?800:2200,easing:'ease-in-out'}).finished;zet(n)}bezig=false;L.forEach(l=>l.classList.remove('nu'));zet(0)};
+zet(0);addEventListener('resize',()=>zet(0));document.fonts?.ready.then(()=>zet(0));if(!rust)new IntersectionObserver(([e])=>{zicht=e.isIntersecting;if(zicht)loop()},{threshold:.35}).observe(b)}
