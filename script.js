@@ -168,7 +168,7 @@ document.querySelectorAll('.taal a').forEach(a=>a.addEventListener('click',()=>{
 {const r=document.getElementById('raam'),h=document.querySelector('.hero'),k=document.querySelector('header'),zet=()=>document.documentElement.style.setProperty('--rest',Math.ceil(k.offsetHeight+h.offsetHeight-r.offsetHeight)+'px');zet();addEventListener('resize',zet);document.fonts?.ready.then(zet)}
 
 // the monthly round: the visor visits each step along the bottom and returns over the top
-{const b=document.querySelector('.baan'),v=document.getElementById('loper'),L=[...b.querySelectorAll('.ronde>li')],H=236,R=96,x=i=>L[i].offsetLeft+L[i].offsetWidth/2,rust=matchMedia('(prefers-reduced-motion:reduce)').matches,wacht=t=>new Promise(r=>setTimeout(r,t));let zicht=false,bezig=false;
+{const b=document.querySelector('.baan'),v=document.getElementById('loper'),L=[...b.querySelectorAll('.ronde>li')],H=200,R=96,x=i=>L[i].offsetLeft+L[i].offsetWidth/2,rust=matchMedia('(prefers-reduced-motion:reduce)').matches,wacht=t=>new Promise(r=>setTimeout(r,t));let zicht=false,bezig=false;
 const pt=(x,y)=>({transform:`translate(${x}px,${y}px)`}),zet=(i)=>{v.style.transform=pt(x(i),H-2).transform},
 rond=()=>{const W=b.offsetWidth,k=[pt(x(3),H-2)],boog=(cx,cy,a,z)=>{for(let q=0;q<=6;q++){const w=a+(z-a)*q/6;k.push(pt(cx+(R-2)*Math.cos(w),cy+(R-2)*Math.sin(w)))}},P=Math.PI;boog(W-R,H-R,P/2,0);boog(W-R,R,0,-P/2);boog(R,R,-P/2,-P);boog(R,H-R,P,P/2);k.push(pt(x(0),H-2));
 let s=0,d=[0],xy=k.map(e=>e.transform.match(/-?[\d.]+/g).map(Number));for(let i=1;i<xy.length;i++)d.push(s+=Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]));return k.map((e,i)=>({...e,offset:d[i]/s}))};
