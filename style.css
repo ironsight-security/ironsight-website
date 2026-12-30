@@ -309,3 +309,21 @@ header .menu nav{background:#fff}
 @media(max-width:600px){.breed img{width:600px}}
 @media(max-width:600px){.normen .bij figure{overflow-x:auto;margin-right:calc(-1*max(4vw,20px));padding-bottom:20px}.normen .bij img{width:600px;max-width:none}}
 @media(max-width:1000px){.uit img[src*="/klant-"]{max-width:554px}}
+/* ---- Phones and tablets ---- */
+/* content stays clear of the camera cut-out when a phone is held sideways */
+.z{padding-left:max(4vw,20px,env(safe-area-inset-left));padding-right:max(4vw,20px,env(safe-area-inset-right))}
+footer .in{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+.merk,.merk svg,header .knop,.menu,.taal{flex:none}
+/* building names keep a readable size when the drawing is small (--f comes from the script) */
+.a .naam{font-size:calc(19px*var(--f,1))!important}.b .naam{font-size:calc(21px*var(--f,1))!important}
+header .menu nav{max-height:calc(100vh - 80px);max-height:calc(100svh - 80px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-height:480px){header{position:static}html{scroll-padding-top:20px}}
+@media(max-width:1000px){.beurt{height:200px;padding:30px 0}.ronde h3{margin-top:20px}}
+.wl{font-size:14px}#pand text{font-size:16.5px}
+@media(min-width:601px) and (max-width:860px){.samen .in:not(.verkoop){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+/* the phone screens fit the width: nothing to push aside */
+@media(max-width:700px){.uit picture img,.normen .bij img{width:100%;max-width:440px}.uit picture img[src*="/herstel-"]{max-width:370px}.breed,.normen .bij figure{overflow:visible;margin-right:0;padding-bottom:0}}
+@media(max-width:600px){.punten svg,.punten li:nth-child(-n+2) svg{width:auto;max-width:100%}
+.straat{justify-content:center;border:0}.om svg{width:34%;right:-5%;bottom:-14%}.straat div{flex:0 0 calc(50% - 7px)}
+#pand text{font-size:22px}.tabs{gap:6px 14px;justify-content:space-between}.tabs button{font-size:15px}}
+@media(max-width:380px){header .in{gap:4px}header .knop{padding:8px 12px}.taal a{min-width:36px}.menu{margin-left:-4px}.menu summary{width:44px}#pand text{font-size:25px}.tabs{gap:6px 4px}.tabs button{font-size:14px}}
